@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【あなたの名前】 | ポートフォリオ</title>
+    <!-- Tailwind CSS CDNをロード -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDNをロード (アイコン用) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* カスタムTailwind設定とフォント */
+        body {
+            /* 日本語の可読性を考慮したフォント設定 */
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            /* 画面全体を使って中央揃えするために、bodyをFlexコンテナにする */
+            @apply flex flex-col min-h-screen bg-white text-gray-800;
+        }
+
+        /* 以前のGoogleロゴのカラースタイルを流用し、名前を目立たせる */
+        .name-logo .p { color: #4285f4; } /* Blue */
+        .name-logo .o { color: #ea4335; } /* Red */
+        .name-logo .r { color: #f9bc05; } /* Yellow */
+        .name-logo .t { color: #4285f4; } /* Blue */
+        .name-logo .f { color: #34a853; } /* Green */
+        .name-logo .i { color: #ea4335; } /* Red */
+        .name-logo .l { color: #4285f4; } /* Blue */
+        .name-logo .o2 { color: #ea4335; } /* Red */
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'g-blue': '#4285f4',
+                        'g-gray': '#f8f9fa',
+                    }
+                }
+            }
+        }
+
+        // 検索機能はポートフォリオでは不要なので削除しました。
+        // 代わりに、ナビゲーション用のダミー関数を定義します。
+        function navigate(section) {
+            // 実際には window.location.href = `#${section}` などを使ってページ内を移動します
+            const displayMessage = {
+                'projects': 'プロジェクトページに移動します。',
+                'skills': 'スキルセットページに移動します。',
+                'contact': 'お問い合わせページに移動します。',
+                'profile': 'プロフィール詳細ページに移動します。'
+            };
+            alert(displayMessage[section] || 'ナビゲーションアクション (ダミー)');
+        }
+    </script>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <!-- ヘッダー (右上ナビゲーション) -->
+    <header class="flex justify-between items-center p-4 text-sm text-gray-600">
+        <!-- 左側にポートフォリオのタイトル/名前を配置 -->
+        <a href="#" class="text-lg font-semibold text-gray-800 hover:text-g-blue transition">
+            【あなたの名前】
+        </a>
+
+        <!-- 右側の主要ナビゲーション -->
+        <nav class="flex space-x-4">
+            <a href="#" class="hover:underline" onclick="navigate('projects')">プロジェクト</a>
+            <a href="#" class="hover:underline" onclick="navigate('skills')">スキル</a>
+            
+            <!-- コンタクトボタンを目立たせる -->
+            <button 
+                onclick="navigate('contact')" 
+                class="bg-g-blue text-white font-medium py-1 px-3 rounded-md hover:shadow-md transition"
+            >
+                コンタクト
+            </button>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ (名前とキャッチフレーズ) -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-xl flex flex-col items-center">
+            
+            <!-- ポートフォリオオーナーの名前またはタイトル -->
+            <div class="name-logo text-7xl mb-8 font-bold tracking-tighter cursor-pointer" onclick="navigate('profile')">
+                <span class="p">P</span><span class="o">O</span><span class="r">R</span><span class="t">T</span><span class="f">F</span><span class="i">O</span><span class="l">L</span><span class="o2">I</span>O
+            </div>
+
+            <!-- 自己紹介/キャッチフレーズ (以前の検索窓エリアの代わり) -->
+            <div class="w-full text-center">
+                <!-- 検索窓の代わりに、あなたの専門分野とキャッチフレーズを配置 -->
+                <h1 class="text-2xl md:text-3xl font-normal text-gray-800 mb-4">
+                    創造性と技術を融合させるWeb開発者
+                </h1>
+                <p class="text-base text-gray-600 max-w-md mx-auto">
+                    ユーザーフレンドリーなフロントエンド体験と、堅牢なバックエンドシステム構築を得意としています。
+                </p>
+            </div>
+
+            <!-- ナビゲーションボタン (以前の検索ボタンの代わり) -->
+            <div class="flex space-x-4 mt-12">
+                <button 
+                    onclick="navigate('projects')"
+                    class="px-6 py-3 bg-g-gray text-base text-gray-700 rounded-lg hover:ring-2 hover:ring-gray-300 transition shadow-sm"
+                >
+                    最新プロジェクトを見る
+                </button>
+                <button 
+                    onclick="navigate('skills')"
+                    class="px-6 py-3 bg-g-gray text-base text-gray-700 rounded-lg hover:ring-2 hover:ring-gray-300 transition shadow-sm"
+                >
+                    スキルセットを確認
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター (シンプルで目立たない) -->
+    <footer class="bg-g-gray text-sm text-gray-600 border-t border-gray-200">
+        <!-- 地域情報 (一番上の行) は不要なので、著作権情報などに変更 -->
+        <div class="p-4 border-b border-gray-200 text-center">
+            &copy; 2025 【あなたの名前】 All Rights Reserved.
+        </div>
+        
+        <!-- フッターリンク (2行目) はそのまま残します -->
+        <div class="p-4 flex flex-col sm:flex-row justify-between items-center sm:items-start space-y-2 sm:space-y-0">
+            <!-- 左側リンク -->
+            <div class="flex space-x-4 flex-wrap justify-center sm:justify-start">
+                <a href="#" class="hover:underline">LinkedIn</a>
+                <a href="#" class="hover:underline">GitHub</a>
+                <a href="#" class="hover:underline">ブログ</a>
+            </div>
+            
+            <!-- 右側リンク -->
+            <div class="flex space-x-4 flex-wrap justify-center sm:justify-end">
+                <a href="#" class="hover:underline">プライバシーポリシー</a>
+                <a href="#" class="hover:underline">利用規約</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
